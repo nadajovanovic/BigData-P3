@@ -1,0 +1,55 @@
+docker build --rm -t spark-models .
+docker run -d --name spark-models-app -p 4040:4040 --network bds_p3 -e TRAINING_TIME=30 spark-models
+
+docker build --rm -t spark-prediction .
+docker run -d --name spark-prediction-app -p 4041:4040 --network bds_p3 -e TRAINING_TIME=30 -e NUM_PERIODS=6 spark-prediction 
+
+hadoop fs -getmerge /results/cluster_predictions/section_0 data/final_predictions_section_0.csv
+hadoop fs -getmerge /results/cluster_predictions/section_1 data/final_predictions_section_1.csv
+hadoop fs -getmerge /results/cluster_predictions/section_2 data/final_predictions_section_2.csv
+hadoop fs -getmerge /results/cluster_predictions/section_3 data/final_predictions_section_3.csv
+hadoop fs -getmerge /results/cluster_predictions/section_4 data/final_predictions_section_4.csv
+hadoop fs -getmerge /results/cluster_predictions/section_5 data/final_predictions_section_5.csv
+
+hadoop fs -getmerge /results/emission_predictions data/final_emissions.csv
+
+docker cp namenode:data "D:\Master Nada\Big Data Systems Projects\BigData-P3\Visualization"
+
++-------------+----------+-----------+----------+-----------+-----------+-------------+---------------+-------------------+------------+----------+--------------------+-------------+-----------+-------------+-------------+-------------+---------------+---------+---------+
+|timestep_time|vehicle_CO|vehicle_CO2|vehicle_HC|vehicle_NOx|vehicle_PMx|vehicle_angle| vehicle_eclass|vehicle_electricity|vehicle_fuel|vehicle_id|        vehicle_lane|vehicle_noise|vehicle_pos|vehicle_route|vehicle_speed| vehicle_type|vehicle_waiting|vehicle_x|vehicle_y|
++-------------+----------+-----------+----------+-----------+-----------+-------------+---------------+-------------------+------------+----------+--------------------+-------------+-----------+-------------+-------------+-------------+---------------+---------+---------+
+|          0.0|    164.78|    2624.72|      0.81|        1.2|       0.07|       257.23|HBEFA3/PC_G_EU4|                0.0|      837.22|      veh0|       288034955#2_0|        55.94|        5.1|  !veh0!var#1|          0.0|veh_passenger|            0.0|19.784975|45.232053|
+|          1.0|    151.14|    3986.94|      0.78|       1.78|       0.09|       257.23|HBEFA3/PC_G_EU4|                0.0|     1271.68|      veh0|       288034955#2_0|        67.94|       7.61|  !veh0!var#1|         2.51|veh_passenger|            0.0|19.784944|45.232048|
+|          1.0|       0.0|    2267.08|      0.04|       0.69|       0.01|        125.6|HBEFA3/PC_G_EU4|                0.0|      723.11|      veh1|      -42702128#12_0|        63.96|        5.1|  !veh1!var#1|        13.03|veh_passenger|            0.0|19.828338|45.244404|
+|          1.0|    164.78|    2624.72|      0.81|        1.2|       0.07|       308.49|HBEFA3/PC_G_EU4|                0.0|      837.22|      veh2|        42702576#0_0|        55.94|        5.1|  !veh2!var#1|          0.0|veh_passenger|            0.0|19.836655|45.245352|
+|          1.0|    164.78|    2624.72|      0.81|        1.2|       0.07|        98.71|HBEFA3/PC_G_EU4|                0.0|      837.22|      veh3|       751630501#2_1|        55.94|        5.1|  !veh3!var#1|          0.0|veh_passenger|            0.0|19.816623|45.240137|
+|          2.0|    135.63|    4745.36|      0.73|       2.08|        0.1|       259.11|HBEFA3/PC_G_EU4|                0.0|     1513.57|      veh0|       288034955#2_0|        67.11|      12.23|  !veh0!var#1|         4.62|veh_passenger|            0.0|19.784886| 45.23204|
+|          2.0|       0.0|        0.0|       0.0|        0.0|        0.0|        125.6|HBEFA3/PC_G_EU4|                0.0|         0.0|      veh1|      -42702128#12_0|        60.65|      16.89|  !veh1!var#1|        11.79|veh_passenger|            0.0|19.828461|45.244344|
+|          2.0|    148.89|    3655.34|      0.76|       1.63|       0.08|       305.91|HBEFA3/PC_G_EU4|                0.0|     1165.92|      veh2|        42702576#0_0|        66.54|       7.32|  !veh2!var#1|         2.22|veh_passenger|            0.0|19.836631|45.245363|
+|          2.0|    147.92|    3453.49|      0.75|       1.54|       0.08|        98.71|HBEFA3/PC_G_EU4|                0.0|     1101.55|      veh3|       751630501#2_1|        65.58|       7.11|  !veh3!var#1|         2.01|veh_passenger|            0.0|19.816649|45.240134|
+|          2.0|    164.78|    2624.72|      0.81|        1.2|       0.07|       172.27|HBEFA3/PC_G_EU4|                0.0|      837.22|      veh4|       106942943#4_0|        55.94|        5.1|  !veh4!var#1|          0.0|veh_passenger|            0.0|19.834731|45.265079|
+
+
+root
+ |-- timestep_time: double (nullable = true)
+ |-- vehicle_CO: double (nullable = true)
+ |-- vehicle_CO2: double (nullable = true)
+ |-- vehicle_HC: double (nullable = true)
+ |-- vehicle_NOx: double (nullable = true)
+ |-- vehicle_PMx: double (nullable = true)
+ |-- vehicle_angle: double (nullable = true)
+ |-- vehicle_eclass: string (nullable = true)
+ |-- vehicle_electricity: double (nullable = true)
+ |-- vehicle_fuel: double (nullable = true)
+ |-- vehicle_id: string (nullable = true)
+ |-- vehicle_lane: string (nullable = true)
+ |-- vehicle_noise: double (nullable = true)
+ |-- vehicle_pos: double (nullable = true)
+ |-- vehicle_route: string (nullable = true)
+ |-- vehicle_speed: double (nullable = true)
+ |-- vehicle_type: string (nullable = true)
+ |-- vehicle_waiting: double (nullable = true)
+ |-- vehicle_x: double (nullable = true)
+ |-- vehicle_y: double (nullable = true)
+ |-- emission_sum: double (nullable = true)
+ |-- time_section: integer (nullable = true)

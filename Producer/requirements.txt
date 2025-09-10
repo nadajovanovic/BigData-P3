@@ -1,0 +1,2 @@
+confluent-kafka==2.6.1
+py4j==0.10.9
